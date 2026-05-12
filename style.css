@@ -1,0 +1,323 @@
+body {
+    font-family: sans-serif;
+    /* 宇宙の背景 */
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    background-attachment: fixed;
+    color: #eee;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 背景に星（ほし）を散りばめるための箱 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.9) 2px, transparent 40px),
+        /* 背景のサイズを大きくして、星を「まばら」にするよ */
+        radial-gradient(white, rgba(255,255,255,.6) 1px, transparent 30px);
+    background-size: 1000px 1000px, 800px 800px; 
+    background-position: 50px 50px, 200px 300px;
+    z-index: -3;
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.9; }
+}
+
+/* 真ん中に集めるための大きな箱 */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    /* 宇宙に浮いているように、少しだけ透き通らせるよ */
+    background: rgba(20, 25, 40, 0.85); /* ちょっと暗くして宇宙基地っぽくする */
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* タイトルを真ん中に寄せる */
+h1 {
+    text-align: center;
+    color: #87ceeb; /* 宇宙に輝く明るい青色 */
+    text-shadow: 0 0 10px #87ceeb; /* キランと光らせる */
+}
+
+/* ダッシュボード（メーターの場所）の背景と形 */
+.dashboard {
+    background-color: #e6f7ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* メーターの外側（うすいグレーの道） */
+.progress-bar-bg {
+    background-color: #ddd;
+    border-radius: 10px;
+    height: 20px;
+    width: 100%;
+    overflow: hidden; /* はみ出た分は隠す */
+}
+
+/* メーターの中身（色がつくところ） */
+.progress-bar-fill {
+    background-color: #4caf50; /* 元気が出る緑色！ */
+    height: 100%;
+    width: 0%; /* 最初は0パーセント */
+    transition: width 0.5s ease-in-out; /* びよーんと滑らかに伸びるアニメーション */
+}
+
+/* 宿題を追加する部分を横並びにする */
+.add-task {
+    display: flex;
+    flex-wrap: wrap; /* 画面が狭いときは折り返す */
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+/* 宿題をたくさん入力する大きい箱 (textarea) */
+.add-task textarea {
+    flex: 1;
+    min-width: 250px;
+    height: 80px; /* 少し高さを出す */
+    padding: 10px;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #87ceeb;
+    border-radius: 5px;
+    resize: vertical; /* 縦方向にだけ広げられる */
+}
+
+/* 科目を選ぶセレクトボックスの高さ調整 */
+.add-task select {
+    padding: 10px;
+    font-size: 1em;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    height: 45px;
+}
+
+/* 「クエスト追加！」のボタン */
+.add-task button {
+    height: 45px;
+    padding: 0 20px;
+    font-size: 1em;
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ボタンにマウスが乗ったときに色を少し濃くする */
+.add-task button:hover {
+    background-color: #e68a00;
+}
+
+/* クイック選択ボタンを並べる箱 */
+.quick-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+    width: 100%;
+}
+
+/* クイック選択ボタン1つ1つの見た目 */
+.quick-btn {
+    padding: 8px 12px;
+    font-size: 0.9em;
+    background-color: #e3f2fd; /* うすい青色 */
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+    border-radius: 20px; /* まるっこくする */
+    cursor: pointer;
+    transition: all 0.2s; /* じわっと変わるようにする */
+}
+
+/* クイックボタンにマウスが乗ったとき */
+.quick-btn:hover {
+    background-color: #2196f3;
+    color: white;
+}
+
+/* ステータスボードを横に並べて、はみ出たらスクロールする */
+.board-wrapper {
+    overflow-x: auto; /* 横にはみ出たらスクロールバーを出す */
+    padding-bottom: 10px;
+}
+
+.board {
+    display: flex;
+    gap: 15px;
+    min-width: 1400px; /* 列がたくさんあるので、全体の幅を広げる */
+}
+
+/* 1つ1つの列のデザイン */
+.column {
+    flex: 0 0 160px; /* 幅を固定して勝手に縮まないようにする */
+    background: rgba(255, 255, 255, 0.1); /* 透き通った基地のような色 */
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    min-height: 300px;
+}
+
+/* 終わった！の列だけ特別な色にする */
+.done-column {
+    background-color: #e8f5e9; /* うすい緑色 */
+    border: 2px solid #4caf50; /* 緑色の線 */
+}
+
+.column h2 {
+    font-size: 0.9em;
+    text-align: center;
+    color: #fff; /* 宇宙でも読みやすいように白にする */
+    margin-top: 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 宿題が書かれたカード1枚1枚のデザイン */
+.task-card {
+    background-color: #ffffff; /* パッと見えるように真っ白にする */
+    color: #333; /* 文字はハッキリとした濃いグレー */
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* 浮かんで見えるように影をつける */
+    position: relative;
+    border-left: 5px solid #ff9800; /* キャラボタンとおそろいのオレンジ色 */
+}
+
+/* カードを別の列へ移動させるボタンの入れ物 */
+.card-actions {
+    display: flex;
+    justify-content: space-between; /* ボタン同士の間隔をあける */
+    margin-top: 10px;
+}
+
+/* 移動ボタンそのもののデザイン */
+.card-actions button {
+    font-size: 0.75em;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+
+/* 🚀 ロケットの箱（背景の右上に移動させたよ！） 🚀 */
+#rocket-wrap {
+    position: fixed;
+    top: 10px;
+    right: 20px; /* ボックスと重ならないように、もっと右端に寄せたよ */
+    z-index: -2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ロケット本体 */
+.rocket-body {
+    font-size: 250px; /* 大きさは250pxのままだよ */
+    transform: rotate(-90deg); /* 左斜め上を向くように回転させたよ！ */
+    z-index: 2;
+}
+
+
+
+/* 🪐 惑星のデザイン 🪐 */
+.planet {
+    position: fixed;
+    border-radius: 50%;
+    z-index: -2;
+    box-shadow: inset -15px -15px 30px rgba(0,0,0,0.7); /* もっと立体的に！ */
+}
+
+/* 巨大な太陽（たいよう）の一部 */
+.sun { width: 400px; height: 400px; top: -100px; left: -100px; background: radial-gradient(circle, #ffeb3b, #f44336); box-shadow: 0 0 100px #ff9800; }
+.mercury { width: 30px; height: 30px; top: 15%; left: 35%; background: linear-gradient(#aaa, #666); } /* 水星 */
+.venus { width: 70px; height: 70px; top: 75%; left: 8%; background: linear-gradient(#e3bb76, #8b4513); } /* 金星 */
+.earth { width: 85px; height: 85px; top: 55%; right: 10%; background: radial-gradient(circle at 30% 30%, #2b82c9, #228b22); } /* 地球：少し下にお引っ越し */
+.mars { width: 55px; height: 55px; top: 20%; right: 45%; background: radial-gradient(circle, #ff4500, #8b0000); } /* 火星 */
+
+/* 木星（しましま模様） */
+.jupiter {
+    width: 280px; height: 280px; top: 65%; right: 12%;
+    background: repeating-linear-gradient(#ebf3f6 0px, #ebf3f6 20px, #d39c7e 20px, #d39c7e 40px, #c99039 40px, #c99039 60px);
+}
+
+/* 土星 */
+.saturn { width: 190px; height: 190px; top: 28%; left: 55%; background: radial-gradient(circle, #f4e4bc, #b87333); }
+.saturn-ring {
+    position: absolute; width: 380px; height: 50px; border: 12px solid rgba(191,155,110,0.6);
+    border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(25deg);
+}
+
+/* 天王星（うすい青・縦の輪っか） */
+.uranus { width: 110px; height: 110px; top: 78%; left: 40%; background: #afeeee; }
+.uranus-ring {
+    position: absolute; width: 10px; height: 200px; border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* 海王星（深い青） */
+.neptune { width: 100px; height: 100px; top: 88%; right: 40%; background: #0000cd; }
+/* 冥王星：ロケットと重ならないように、左の方へお引っ越し */
+.pluto { width: 25px; height: 25px; top: 15%; left: 10%; background: #d8bfd8; }
+
+/* 👽 宇宙人のデザイン（4本脚をはやしたよ！） */
+.alien {
+    position: fixed;
+    font-size: 80px;
+    top: 70%; /* 太陽から離して、もっと下の方に浮かべたよ！ */
+    left: 0%; /* 画面の左端にピタッとくっつけたよ！ */
+    z-index: -2;
+    animation: float-alien 3s ease-in-out infinite alternate;
+}
+
+/* 宇宙人の脚（あし）を顔の真下にそろえるよ */
+.alien::after {
+    content: '';
+    position: absolute;
+    bottom: 0px; /* 顔のすぐ下にくっつけるよ */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 25px;
+    background: #00ff00;
+    /* 脚の間隔をせまくして、顔の真下に並べたよ！ */
+    box-shadow: 
+        -12px 0px 0 #00ff00, 
+        -4px 0px 0 #00ff00, 
+         4px 0px 0 #00ff00, 
+         12px 0px 0 #00ff00;
+    border-radius: 2px;
+}
+
+/* 宇宙人がフワフワ浮かぶ動き */
+@keyframes float-alien {
+    0% { transform: translateY(0px) rotate(-10deg); }
+    100% { transform: translateY(-30px) rotate(10deg); }
+}
+
+/* 🚀 ロケットのアニメーション */
+@keyframes fly-rocket {
+    0% { transform: translate(-2500px, -50%); } /* 左の画面外からスタート */
+    100% { transform: translate(150vw, -50%); } /* 右の画面外へゴール */
+}

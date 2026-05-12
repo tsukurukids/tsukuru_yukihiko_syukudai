@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宿題管理アプリ</title>
+    <!-- デザインのルールブックを読み込む -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 🚀 超巨大ロケット！ -->
+    <div id="rocket-wrap">
+        <div class="rocket-body">🚀</div>
+    </div>
+    <!-- 🌠 宇宙の太陽系パレード -->
+    <div class="planet sun"></div> <!-- 太陽も少し見えるようにするよ！ -->
+    <div class="planet mercury"></div>
+    <div class="planet venus"></div>
+    <div class="planet earth"></div>
+    <div class="planet mars"></div>
+    <div class="planet jupiter"></div>
+    <div class="planet saturn">
+        <div class="saturn-ring"></div>
+    </div>
+    <div class="planet uranus">
+        <div class="uranus-ring"></div>
+    </div>
+    <div class="planet neptune"></div>
+    <div class="planet pluto"></div>
+
+    <!-- 👽 プカプカ浮かぶ宇宙人 -->
+    <div class="alien">👽</div>
+
+    <div class="container">
+        <!-- 一番上のタイトル -->
+        <h1>🎨 宿題管理アプリ</h1>
+
+        <!-- 宿題を追加する場所 -->
+        <div class="add-task">
+            <!-- 宿題の内容をたくさん入れる広い箱 -->
+            <textarea id="task-input"
+                placeholder="宿題の内容を改行して入力してね！&#13;&#10;(例)&#13;&#10;P10-12&#13;&#10;P13-15&#13;&#10;単語練習"></textarea>
+            <!-- 科目を選ぶメニュー -->
+            <select id="subject-select">
+                <option value="kokugo">📖 国語</option>
+                <option value="sansu">🔢 算数</option>
+                <option value="syakai">🗺️ 社会</option>
+                <option value="rika">🧪 理科</option>
+                <option value="keisan">🧮 計算</option>
+                <option value="kanji">✍️ 漢字</option>
+                <option value="koushu">🏫 講習</option>
+            </select>
+            <!-- ここに科目ごとのボタンが表示されます -->
+            <div id="quick-select-container" class="quick-select"></div>
+            <button id="add-btn">クエスト追加！</button>
+        </div>
+
+        <!-- 宿題のステータスボード（カンバン） -->
+        <div class="board-wrapper">
+            <div class="board">
+                <!-- 1. 国語 -->
+                <div class="column" id="col-kokugo">
+                    <h2>📖 国語</h2>
+                    <div class="task-list" id="list-kokugo"></div>
+                </div>
+
+                <!-- 2. 算数 -->
+                <div class="column" id="col-sansu">
+                    <h2>🔢 算数</h2>
+                    <div class="task-list" id="list-sansu"></div>
+                </div>
+
+                <!-- 3. 社会 -->
+                <div class="column" id="col-syakai">
+                    <h2>🗺️ 社会</h2>
+                    <div class="task-list" id="list-syakai"></div>
+                </div>
+
+                <!-- 4. 理科 -->
+                <div class="column" id="col-rika">
+                    <h2>🧪 理科</h2>
+                    <div class="task-list" id="list-rika"></div>
+                </div>
+
+                <!-- 5. 計算 -->
+                <div class="column" id="col-keisan">
+                    <h2>🧮 計算</h2>
+                    <div class="task-list" id="list-keisan"></div>
+                </div>
+
+                <!-- 6. 漢字 -->
+                <div class="column" id="col-kanji">
+                    <h2>✍️ 漢字</h2>
+                    <div class="task-list" id="list-kanji"></div>
+                </div>
+
+                <!-- 7. 講習 -->
+                <div class="column" id="col-koushu">
+                    <h2>🏫 講習</h2>
+                    <div class="task-list" id="list-koushu"></div>
+                </div>
+
+                <!-- ✅ 完了 (DONE) -->
+                <div class="column done-column" id="col-done">
+                    <h2>🎉 終わった！</h2>
+                    <div class="task-list" id="list-done"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 動きのルールブックを読み込む -->
+    <script src="script.js"></script>
+</body>
+
+</html>
